@@ -30,6 +30,11 @@ namespace plRmlUiConversionUtils
     return Rml::String(sValue.GetStartPointer(), sValue.GetElementCount());
   }
 
+  PL_ALWAYS_INLINE plStringView ToStringView(const Rml::String& value)
+  {
+    return plStringView(value.data(), static_cast<plUInt32>(value.size()));
+  }
+
   PL_ALWAYS_INLINE plStringView ToStringView(const Rml::StringView& value)
   {
     return plStringView(value.begin(), static_cast<plUInt32>(value.size()));

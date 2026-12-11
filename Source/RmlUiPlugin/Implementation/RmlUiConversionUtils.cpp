@@ -93,10 +93,10 @@ namespace plRmlUiConversionUtils
         return Rml::Variant(value.Get<double>());
 
       case plVariant::Type::String:
-        return Rml::Variant(value.Get<plString>());
+        return Rml::Variant(ToString(value.Get<plString>()));
 
       case plVariant::Type::HashedString:
-        return Rml::Variant(value.Get<plHashedString>().GetString());
+        return Rml::Variant(ToString(value.Get<plHashedString>().GetView()));
 
       default:
         PL_ASSERT_NOT_IMPLEMENTED;

@@ -115,8 +115,6 @@ struct PL_RMLUIPLUGIN_DLL plRmlUiInputSnapshot
     return m_Buttons == rhs.m_Buttons && m_uiLastCharacter == rhs.m_uiLastCharacter;
   }
 
-  PL_ADD_DEFAULT_OPERATOR_NOTEQUAL(const plRmlUiInputSnapshot&);
-
   [[nodiscard]] PL_ALWAYS_INLINE static plRmlUiInputSnapshot MakeEmpty() { return plRmlUiInputSnapshot(); }
   [[nodiscard]] static plRmlUiInputSnapshot MakeFromCurrentInput();
 };

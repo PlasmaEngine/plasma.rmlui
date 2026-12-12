@@ -6,7 +6,7 @@
 
 using plCpuMeshResourceHandle = plTypedResourceHandle<class plCpuMeshResource>;
 
-using plRmlUiCanvas3DComponentManager = plComponentManagerSimple<class plRmlUiCanvas3DComponent, plComponentUpdateType::Always, plBlockStorageType::Compact>;
+using plRmlUiCanvas3DComponentManager = plComponentManagerSimple<class plRmlUiCanvas3DComponent, plComponentUpdateType::Always>;
 
 class PL_RMLUIPLUGIN_DLL plRmlUiCanvas3DComponent : public plRmlUiCanvasComponentBase
 {

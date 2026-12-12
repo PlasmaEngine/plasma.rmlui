@@ -4,7 +4,7 @@
 #include <Core/World/World.h>
 #include <RmlUiPlugin/RmlUiInput.h>
 
-using plRmlUiCanvas3DInteractionComponentManager = plComponentManagerSimple<class plRmlUiCanvas3DInteractionExampleComponent, plComponentUpdateType::WhenSimulating, plBlockStorageType::Compact>;
+using plRmlUiCanvas3DInteractionComponentManager = plComponentManagerSimple<class plRmlUiCanvas3DInteractionExampleComponent, plComponentUpdateType::WhenSimulating>;
 
 class plCpuMeshResource;
 class plPhysicsWorldModuleInterface;

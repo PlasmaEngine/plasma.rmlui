@@ -2,7 +2,7 @@
 
 #include <RmlUiPlugin/Components/RmlUiCanvasComponentBase.h>
 
-using plRmlUiCanvas2DComponentManager = plComponentManagerSimple<class plRmlUiCanvas2DComponent, plComponentUpdateType::Always, plBlockStorageType::Compact>;
+using plRmlUiCanvas2DComponentManager = plComponentManagerSimple<class plRmlUiCanvas2DComponent, plComponentUpdateType::Always>;
 
 class PL_RMLUIPLUGIN_DLL plRmlUiCanvas2DComponent : public plRmlUiCanvasComponentBase
 {

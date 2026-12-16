@@ -19,5 +19,11 @@ public class RmlUiPluginTarget : TargetRules
         ExtraModules.Add("RmlDebuggerModule");
         ExtraModules.Add("RmlSvgModule");
         ExtraModules.Add("LunasvgModule");
+
+        // Android compiles FreeType into the plugin; Windows links the prebuilt freetype.dll.
+        if (context.Platform == TargetPlatform.Android)
+        {
+            ExtraModules.Add("FreetypeModule");
+        }
     }
 }

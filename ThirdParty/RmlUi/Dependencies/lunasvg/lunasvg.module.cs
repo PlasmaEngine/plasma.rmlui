@@ -32,6 +32,8 @@ public class LunasvgModule : ModuleRules
             AdditionalCompilerFlags.Add("/wd4701");
         });
 
+        ConfigureForPlatform(TargetPlatform.Android, () => PlasmaPackageSdk.ConfigureAndroid(this, context));
+
         CStandard = CStandard.C17;
         CppStandard = CppStandard.Cpp20;
         UseUnityBuild = false;

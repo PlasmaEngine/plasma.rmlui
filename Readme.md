@@ -47,6 +47,16 @@ PLASMA_SDK_ROOT=/path/to/engine plasmabuild build EditorPluginRmlUi
 
 Each of the three targets builds separately. Output lands in `Bin/Windows_x64_Development/`.
 
+On Android only the runtime builds, against an SDK with Android engine libraries:
+
+```bash
+PLASMA_SDK_ROOT=/path/to/engine plasmabuild build RmlUiPlugin -p Android -a ARM64 -c Development
+```
+
+Output lands in `Bin/Android_arm64_Development/`. There FreeType is compiled from
+`ThirdParty/RmlUi/Dependencies/freetype/src` into `plRmlUiPlugin.so`, so only `freetype-LICENSE.txt`
+ships beside it.
+
 `RmlUiPlugin` also reads shader headers from the SDK's `Data/Base`, so the SDK must be a real engine
 checkout rather than a headers-only drop.
 

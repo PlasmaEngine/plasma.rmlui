@@ -54,6 +54,13 @@ public class RmlCoreModule : ModuleRules
             PrivateLibraries.Add(PlasmaPackageSdk.Root + "/Code/ThirdParty/FreeType/mac/arm64/libfreetype.a");
         });
 
+        // There is no prebuilt Android FreeType, so its source is compiled into the plugin.
+        ConfigureForPlatform(TargetPlatform.Android, () =>
+        {
+            PrivateDependencies.Add("FreetypeModule");
+            PlasmaPackageSdk.ConfigureAndroid(this, context);
+        });
+
         CppStandard = CppStandard.Cpp20;
         TreatWarningsAsErrors = false;
     }

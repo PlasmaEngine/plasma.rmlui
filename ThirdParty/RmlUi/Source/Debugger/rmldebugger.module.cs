@@ -23,6 +23,8 @@ public class RmlDebuggerModule : ModuleRules
 
         PrivateDependencies.Add("LunasvgModule");
 
+        ConfigureForPlatform(TargetPlatform.Android, () => PlasmaPackageSdk.ConfigureAndroid(this, context));
+
         CppStandard = CppStandard.Cpp20;
         TreatWarningsAsErrors = false;
     }

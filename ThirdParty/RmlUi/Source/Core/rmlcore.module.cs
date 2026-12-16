@@ -30,17 +30,20 @@ public class RmlCoreModule : ModuleRules
             // LogDefault.cpp calls MessageBoxA when RmlUi reports a fatal log message.
             PublicSystemLibraries.Add("User32.lib");
 
+            // the SDK's FreeType 2.13.3, the same build as the headers in Dependencies/freetype
+            var freetype = PlasmaPackageSdk.Root + "/Code/ThirdParty/FreeType/win/";
+
             if (Context.Architecture == TargetArchitecture.X86)
             {
-                PrivateLibraries.Add("ThirdParty/RmlUi/Dependencies/freetype/win/x86/freetype.lib");
+                PrivateLibraries.Add(freetype + "x86/freetype.lib");
             }
             else if (Context.Architecture == TargetArchitecture.ARM64)
             {
-                PrivateLibraries.Add("ThirdParty/RmlUi/Dependencies/freetype/win/arm64/freetype.lib");
+                PrivateLibraries.Add(freetype + "arm64/freetype.lib");
             }
             else
             {
-                PrivateLibraries.Add("ThirdParty/RmlUi/Dependencies/freetype/win/x64/freetype.lib");
+                PrivateLibraries.Add(freetype + "x64/freetype.lib");
             }
         });
         ConfigureForPlatform(TargetPlatform.Linux, () =>
@@ -52,6 +55,13 @@ public class RmlCoreModule : ModuleRules
         {
             // the SDK's static FreeType for Apple silicon; this vendored copy has Windows libraries only
             PrivateLibraries.Add(PlasmaPackageSdk.Root + "/Code/ThirdParty/FreeType/mac/arm64/libfreetype.a");
+        });
+
+        // There is no prebuilt Android FreeType, so its source is compiled into the plugin.
+        ConfigureForPlatform(TargetPlatform.Android, () =>
+        {
+            PrivateDependencies.Add("FreetypeModule");
+            PlasmaPackageSdk.ConfigureAndroid(this, context);
         });
 
         CppStandard = CppStandard.Cpp20;

@@ -1,8 +1,8 @@
 using PlasmaBuild.Core.Configuration;
 using PlasmaBuild.Core.Rules;
 
-/// FreeType 2.13.3 compiled from source and folded into the plugin, for the platforms without a prebuilt FreeType library
-/// in win/ (Android).
+/// FreeType 2.13.3 compiled from source and folded into the plugin, for the platforms the SDK has no prebuilt FreeType
+/// library for (Android).
 public class FreetypeModule : ModuleRules
 {
     public FreetypeModule(BuildContext context) : base(context)

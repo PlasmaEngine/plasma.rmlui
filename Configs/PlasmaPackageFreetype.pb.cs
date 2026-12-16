@@ -24,7 +24,9 @@ public static class PlasmaPackageFreetype
             return;
         }
 
-        var source = Path.Combine(context.ProjectRoot, "ThirdParty", "RmlUi", "Dependencies", "freetype");
+        // The SDK's FreeType 2.13.3, the same build as this package's headers. The package keeps no Windows binaries
+        // of its own: the repository ignores *.dll and *.lib, so a clone would have none.
+        var source = Path.Combine(PlasmaPackageSdk.Root, "Code", "ThirdParty", "FreeType");
         var target = PlasmaPackageSdk.PackageBinaryDirectory(context);
 
         // Android compiles FreeType into the plugin, so there is no library to copy, only the licence.

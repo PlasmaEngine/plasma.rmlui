@@ -5,8 +5,8 @@ PluginInfo
 {
 	string %DisplayName{"RML UI"}
 	string %Category{"UI"}
-	string %MinEngineVersion{"0.14.5"}
-	string %MaxEngineVersion{"0.14.5"}
+	string %MinEngineVersion{"0.14.6"}
+	string %MaxEngineVersion{"0.14.6"}
 	string %Icon{"RmlUiIcon.png"}
     string %Banner{"RmlUiBanner.png"}
 	string %Description{"Adds support for graphical user interfaces using RmlUI."}
